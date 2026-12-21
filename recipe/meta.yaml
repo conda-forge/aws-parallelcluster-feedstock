@@ -1,5 +1,5 @@
 {% set name = "aws-parallelcluster" %}
-{% set version = "3.16.3" %}
+{% set version = "3.16.4" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/aws_parallelcluster-{{ version }}.tar.gz
-  sha256: a4b9197b8a20992d5769d268cc1ecf91be9eccb37b7dd16c6ce97319167f142c
+  sha256: d3bd7d15860546d70deac029cb2b86732eb1e2c9ca0181f7482cf42880eff949
 
 build:
   entry_points:
@@ -23,36 +23,39 @@ requirements:
     - pip
     - setuptools
   run:
-    - packaging >=25.0,<26.dev0
+    - aws_cdk.aws-cloudwatch ~=1.164
+    - aws_cdk.aws-lambda ~=1.164
+    - six >=1.17.0
+    - packaging ~=25.0
     - python-jsii ==1.85.0
     - python >={{ python_min }}
     - setuptools
     - boto3 >=1.39.4
     - tabulate >=0.8.8,<=0.9.0
-    - pyyaml >=5.3.1,!=5.4
-    - jinja2 >=3.0,<4.dev0
-    - marshmallow >=3.10,<4.dev0
-    - aws-cdk.core >=1.164,<2.dev0
-    - aws-cdk.aws-batch >=1.164,<2.dev0
+    - pyyaml !=5.4,>=5.3.1
+    - jinja2 ~=3.0
+    - marshmallow ~=3.10
+    - aws-cdk.core ~=1.164
+    - aws-cdk.aws-batch ~=1.164
     - aws-cdk.aws-cloudwatch >=1.164,<2.dev0
-    - aws-cdk.aws-codebuild >=1.164,<2.dev0
-    - aws-cdk.aws-dynamodb >=1.164,<2.dev0
-    - aws-cdk.aws-ec2 >=1.164,<2.dev0
-    - aws-cdk.aws-efs >=1.164,<2.dev0
-    - aws-cdk.aws-events >=1.164,<2.dev0
-    - aws-cdk.aws-fsx >=1.164,<2.dev0
-    - aws-cdk.aws-imagebuilder >=1.164,<2.dev0
-    - aws-cdk.aws-iam >=1.164,<2.dev0
+    - aws-cdk.aws-codebuild ~=1.164
+    - aws-cdk.aws-dynamodb ~=1.164
+    - aws-cdk.aws-ec2 ~=1.164
+    - aws-cdk.aws-efs ~=1.164
+    - aws-cdk.aws-events ~=1.164
+    - aws-cdk.aws-fsx ~=1.164
+    - aws-cdk.aws-imagebuilder ~=1.164
+    - aws-cdk.aws-iam ~=1.164
     - aws-cdk.aws-lambda >=1.164,<2.dev0
-    - aws-cdk.aws-logs >=1.164,<2.dev0
-    - aws-cdk.aws-route53 >=1.164,<2.dev0
-    - aws-cdk.aws-ssm >=1.164,<2.dev0
-    - aws-cdk.aws-sqs >=1.164,<2.dev0
-    - aws-cdk.aws-cloudformation >=1.164,<2.dev0
-    - werkzeug >=3.1,<4.dev0
-    - connexion >=2.15.1,<2.16.dev0
-    - flask >=3.1.0,<3.2.dev0
-    - jmespath >=1.0,<2.dev0
+    - aws-cdk.aws-logs ~=1.164
+    - aws-cdk.aws-route53 ~=1.164
+    - aws-cdk.aws-ssm ~=1.164
+    - aws-cdk.aws-sqs ~=1.164
+    - aws-cdk.aws-cloudformation ~=1.164
+    - werkzeug ~=3.1
+    - connexion ~=2.15.1
+    - flask ~=3.1.0
+    - jmespath ~=1.0
 
 test:
   imports:
